@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10</title>
+    <style>
+        /* Stylizacja ogólna - Ciemno-niebieskie tło */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Głęboki, nocny gradient */
+            background: linear-gradient(135deg, #021B79 0%, #051ce6 100%);
+            background-attachment: fixed; /* Tło nie przesuwa się przy przewijaniu */
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+            font-size: 2rem;
+        }
+
+        /* Siatka (Grid) */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Telefon: 2 kolumny */
+            gap: 15px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* Tablet/Komputer: 5 kolumn */
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Ustawienia karty */
+        .card {
+            background-color: transparent;
+            aspect-ratio: 1 / 1;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4); /* Mocniejszy cień */
+            border-radius: 15px;
+        }
+
+        .card.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* PRZÓD KARTY - Granatowy z jasną ramką */
+        .card-front {
+            background: #000428; /* Bardzo ciemny granat */
+            background: linear-gradient(to bottom, #004e92, #000428);
+            color: #89CFF0; /* Jasny błękitny tekst */
+            font-size: 2.5rem;
+            font-weight: bold;
+            border: 2px solid #0575E6; /* Niebieska ramka */
+        }
+
+        /* TYŁ KARTY (Pytanie) - Jaśniejszy niebieski dla kontrastu */
+        .card-back {
+            background: #1c30e0; 
+            background: linear-gradient(to top right, #000046, #1CB5E0); /* Gradient od granatu do błękitu */
+            color: #fff;
+            transform: rotateY(180deg);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-weight: 500;
+            overflow-y: auto;
+            border: 1px solid #fff;
+        }
+
+        /* Dostosowanie dla małych ekranów */
+        @media (max-width: 400px) {
+            .card-back {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+        <!-- Karta 1 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">1</div>
+                <div class="card-back">Gdybyś miał(a) opisać mnie jako postać z bajki albo mema, kto by to był?</div>
+            </div>
+        </div>
+
+        <!-- Karta 2 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">2</div>
+                <div class="card-back">W jakim momencie pomyślałeś / pomyślałaś: „Kurde naprawdę lubię nią/jego”?</div>
+            </div>
+        </div>
+
+        <!-- Karta 3 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">3</div>
+                <div class="card-back">Jak zmieniło się Twoje postrzeganie miłości odkąd jesteśmy razem?</div>
+            </div>
+        </div>
+
+        <!-- Karta 4 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">4</div>
+                <div class="card-back">Jakie jest twoje ulubione wspomnienie z nami do tej pory?</div>
+            </div>
+        </div>
+
+        <!-- Karta 5 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">5</div>
+                <div class="card-back">Co sprawia, że czujesz się najbardziej kochana/any w naszej relacji?</div>
+            </div>
+        </div>
+
+        <!-- Karta 6 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">6</div>
+                <div class="card-back">Jak wyglądałaby twoim zdaniem idealna randka ze mną?</div>
+            </div>
+        </div>
+
+        <!-- Karta 7 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">7</div>
+                <div class="card-back">Jakie masz marzenie dotyczące naszej przyszłości?</div>
+            </div>
+        </div>
+
+        <!-- Karta 8 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">8</div>
+                <div class="card-back">Czy jest coś czego ci brakuje w naszej relacji?</div>
+            </div>
+        </div>
+
+        <!-- Karta 9 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">9</div>
+                <div class="card-back">Są jakieś rzeczy, o których unikasz rozmowy lub chciałbyś(a) porozmawiać ze mną?</div>
+            </div>
+        </div>
+
+        <!-- Karta 10 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">10</div>
+                <div class="card-back">Czy jest coś, czego boisz się w naszym związku, ale nigdy mi o tym nie powiedziałeś / powiedziałaś?</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function flipCard(card) {
+            card.classList.toggle('is-flipped');
+        }
+    </script>
+
+</body>
+</html>
